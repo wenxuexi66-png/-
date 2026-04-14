@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>园林石境 · 人格测试</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #e8e3d9;
+      background-image: radial-gradient(circle at 20% 30%, rgba(210, 190, 170, 0.3) 0%, transparent 30%),
+                      linear-gradient(145deg, #d6cdbf 0%, #c4b8a7 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif SC', '华文楷体', 'KaiTi', 'Times New Roman', serif;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(250, 245, 235, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 20px 40px rgba(40, 30, 20, 0.2), inset 0 1px 4px rgba(255, 255, 255, 0.8);
+      border: 1px solid #d9cdbc;
+      overflow: hidden;
+      padding: 24px 20px 30px;
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: 6px;
+      color: #3e3a32;
+      text-align: center;
+      margin-bottom: 6px;
+      text-shadow: 2px 2px 0 rgba(220, 200, 180, 0.5);
+      border-bottom: 1px solid #b7aa99;
+      padding-bottom: 12px;
+    }
+
+    .subhead {
+      text-align: center;
+      font-style: italic;
+      color: #5f5546;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    /* 进度条 */
+    .progress-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: #cfc3b2;
+      border-radius: 20px;
+      margin: 0 12px;
+      box-shadow: inset 0 1px 3px #a29484;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 6px;
+      background: #6e5e4b;
+      border-radius: 20px;
+      box-shadow: 0 0 6px #bc9f7e;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      color: #4a4138;
+      font-weight: 500;
+      min-width: 65px;
+    }
+
+    /* 题目卡片 */
+    .question-card {
+      background: #f3ede3;
+      border-radius: 36px;
+      padding: 28px 18px 20px;
+      box-shadow: inset 0 0 0 1px #fefcf8, 0 10px 18px -8px rgba(60, 40, 20, 0.2);
+      border: 1px solid #cdbcab;
+      margin-bottom: 24px;
+    }
+
+    .question-header {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: baseline;
+    }
+
+    .q-num {
+      font-size: 1.3rem;
+      background: #7e6e5a;
+      color: #f2ebe1;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      box-shadow: inset 0 -2px 0 #3a2e22, 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .q-text {
+      font-size: 1.3rem;
+      font-weight: 550;
+      line-height: 1.4;
+      color: #2e2922;
+      flex: 1;
+      padding-left: 6px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0 8px;
+    }
+
+    .option-btn {
+      background: #fefcf9;
+      border: 1.5px solid #d6c8b8;
+      border-radius: 60px;
+      padding: 16px 22px;
+      font-size: 1.05rem;
+      text-align: left;
+      color: #3b3228;
+      box-shadow: 0 3px 0 #b7a692, 0 4px 8px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.1s;
+      font-family: inherit;
+      backdrop-filter: blur(4px);
+      line-height: 1.4;
+      letter-spacing: 0.3px;
+    }
+
+    .option-btn:hover {
+      background: #ede3d7;
+      border-color: #9f8b78;
+    }
+
+    .option-btn.selected {
+      background: #dacfbf;
+      border-color: #7f6b57;
+      box-shadow: inset 0 2px 5px rgba(70, 50, 30, 0.1), 0 2px 0 #7f6b57;
+      transform: translateY(2px);
+      color: #1f1a14;
+      font-weight: 500;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .nav-btn {
+      background: #d6c9b8;
+      border: none;
+      border-bottom: 3px solid #8b7a66;
+      padding: 12px 28px;
+      border-radius: 48px;
+      font-size: 1.1rem;
+      color: #2c241c;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: 0.1s;
+      font-family: inherit;
+      min-width: 110px;
+      backdrop-filter: blur(5px);
+      background: rgba(225, 210, 190, 0.9);
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      transform: none;
+      pointer-events: none;
+      border-bottom-width: 3px;
+    }
+
+    .result-area {
+      animation: fade 0.5s;
+    }
+
+    .stone-card {
+      background: #e7dfd1;
+      border-radius: 48px;
+      padding: 30px 22px 26px;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px #f1e8dd, 0 12px 24px -12px #3f362b;
+      border: 1px solid #b9a690;
+    }
+
+    .stone-img {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 16px;
+      border-radius: 120px 120px 60px 60px;
+      background: #b9aa98;
+      box-shadow: 0 10px 0 #6e5e4b, 0 15px 20px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid #e7cfb5;
+    }
+
+    .stone-name {
+      font-size: 2.8rem;
+      font-weight: 550;
+      color: #2e3a2b;
+      letter-spacing: 6px;
+      margin: 15px 0 5px;
+    }
+
+    .stone-tagline {
+      font-size: 1.3rem;
+      color: #534b40;
+      border-bottom: 1px dashed #aa9a88;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .stone-desc {
+      font-size: 1.05rem;
+      margin: 18px 0;
+      line-height: 1.5;
+      color: #2f281f;
+    }
+
+    .stone-quote {
+      background: #cdbcab;
+      padding: 14px 18px;
+      border-radius: 60px;
+      color: #1e1a14;
+      font-weight: 500;
+      margin: 24px 0 16px;
+      box-shadow: inset 0 1px 4px #efe1d2, 0 4px 0 #7d6d5b;
+    }
+
+    .restart-btn {
+      background: #5f5343;
+      border: none;
+      border-bottom: 4px solid #2f281e;
+      color: #efe6db;
+      padding: 16px 32px;
+      font-size: 1.2rem;
+      border-radius: 60px;
+      width: 100%;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.1s;
+      margin-top: 18px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .restart-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fade {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    .small-note {
+      color: #6b5e50;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    .stone-svg {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <h1>· 石境 ·</h1>
+  <div class="subhead">园林博物馆 · 灵石人格</div>
+
+  <!-- 测试区域 -->
+  <div id="quizSection">
+    <div class="progress-area">
+      <span class="progress-text" id="progressLabel">1/15</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 6.67%;"></div>
+      </div>
+      <span style="opacity:0.7;">⚒️</span>
+    </div>
+
+    <div id="questionContainer" class="question-card">
+      <!-- 动态渲染 -->
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" disabled>← 上一题</button>
+      <button class="nav-btn" id="nextBtn">下一题 →</button>
+    </div>
+    <div class="small-note" style="text-align:center;">凭直觉选择，映照你心中的园境</div>
+  </div>
+
+  <!-- 结果区域 -->
+  <div id="resultSection" class="result-area hidden">
+    <div class="stone-card" id="resultCard">
+      <!-- 动态填充 -->
+    </div>
+    <button class="restart-btn" id="restartBtn">重溯石境 · 再测一次</button>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- 石种定义 (顺序固定) ----------
+    const STONE_TYPES = [
+      { id: 'taihu', name: '太湖石', tag: '灵动儒雅·江南才子', quote: '“身有千窍玲珑心，眼含万顷太湖水。”', 
+        desc: '玲珑多孔，瘦皱漏透。温婉儒雅，聪慧通透。如江南才子，风月无边。' },
+      { id: 'kunshi', name: '昆石', tag: '冰清玉洁·隐逸雅士', quote: '“你是我雪落白头的昆石，也是我不染尘俗的初心。”',
+        desc: '洁白晶莹，窍孔细密。高洁清雅，冰肌玉骨，不染尘俗的隐士。' },
+      { id: 'yingshi', name: '英石', tag: '风骨峻峭·岭南侠客', quote: '“瘦骨嶙峋非病态，一身棱角是锋芒。”',
+        desc: '褶皱深刻，棱角分明。孤高桀骜，风骨凛然，如岭南侠客。' },
+      { id: 'taishan', name: '泰山石', tag: '沉稳厚重·北方将军', quote: '“风雨不动安如山，镇得住场，也守得住心。”',
+        desc: '雄浑稳重，纹理粗犷。刚正不阿，气势磅礴的北方将军。' },
+      { id: 'guiwen', name: '龟纹石', tag: '苍古坚韧·智者长者', quote: '“岁月在你身上留下裂纹，你却用它盛放智慧之光。”',
+        desc: '裂纹纵横，古朴苍秀。饱经沧桑，坚韧隐忍的智者。' },
+      { id: 'lingbi', name: '灵璧石', tag: '温润如玉·谦谦君子', quote: '“声如青铜色如玉，君子之风，金石之声。”',
+        desc: '细腻温润，叩之有声。端庄典雅，声如洪钟的谦谦君子。' }
+    ];
+
+    // 索引: 0太湖石,1昆石,2英石,3泰山石,4龟纹石,5灵璧石
+    const IDX = { TAIHU:0, KUN:1, YING:2, TAI:3, GUI:4, LING:5 };
+
+    // ---------- 题目数据 (15题) ----------
+    const questions = [
+      { text: '你推开园林的花窗，最希望看到一幅怎样的画面？',
+        options: [
+          { label: 'A', text: '一方造型苍古的奇石立于水中，叩之清脆有声，与松竹为伴。' },
+          { label: 'B', text: '粉墙前几竿修竹，竹影映在白墙上，宛若水墨画。' },
+          { label: 'C', text: '一座险峻的假山拔地而起，棱角分明，直指苍穹。' },
+          { label: 'D', text: '一块沉稳的巨石作为主景，背景是苍松翠柏，气势磅礴。' }
+        ] },
+      { text: '你更喜欢哪一种窗棂图案？',
+        options: [
+          { label: 'A', text: '冰裂纹——看似碎裂，实则自有法度，通透灵动。' },
+          { label: 'B', text: '海棠纹——规整雅致，每一个细节都经得起推敲。' },
+          { label: 'C', text: '直棂纹——直来直往，磊落分明。' },
+          { label: 'D', text: '龟背纹——古朴厚重，六角相连，象征长寿与安稳。' }
+        ] },
+      { text: '窗外飘来一阵香气，你最希望是？',
+        options: [
+          { label: 'A', text: '夏日莲池边的微风，带着水汽的清凉微甜。' },
+          { label: 'B', text: '冬天的腊梅，冷香清冽，若有若无。' },
+          { label: 'C', text: '雨后青苔，泥土与草木混合的原始气息。' },
+          { label: 'D', text: '佛堂的檀香，沉静悠远，让人心神安宁。' }
+        ] },
+      { text: '入园后，你会下意识地选择哪条道路？',
+        options: [
+          { label: 'A', text: '绕到假山后面那条窄窄的蹬道，想看看山后藏着什么风景。' },
+          { label: 'B', text: '正中间那条铺满鹅卵石花纹的主路，一步一景，规矩中见精巧。' },
+          { label: 'C', text: '靠墙那条最不起眼的备弄，人少安静，独享清幽。' },
+          { label: 'D', text: '沿着中轴线那条最宽敞的青石板路，直通正厅，坦坦荡荡。' }
+        ] },
+      { text: '在园中迷路了，你会？',
+        options: [
+          { label: 'A', text: '觉得有趣，干脆随兴所至，处处皆是景。' },
+          { label: 'B', text: '停下来观察地铺的图案，墙上的漏窗，试图找到逻辑。' },
+          { label: 'C', text: '享受独处的冒险感，看看自己能走到哪里。' },
+          { label: 'D', text: '寻找高大的树木或者建筑作为地标，迅速定位。' }
+        ] },
+      { text: '长廊墙壁上镶嵌着历代书法碑刻，你会驻足细看哪一种？',
+        options: [
+          { label: 'A', text: '王羲之的行书——行云流水，飘逸洒脱。' },
+          { label: 'B', text: '欧阳询的楷书——法度森严，清秀挺拔。' },
+          { label: 'C', text: '米芾的草书——笔势险劲，风樯阵马。' },
+          { label: 'D', text: '颜真卿的楷书——雄强浑厚，正气凛然。' }
+        ] },
+      { text: '一块石头摆在你面前，最先打动你的是？',
+        options: [
+          { label: 'A', text: '“透”——孔窍通达，仿佛能看见风穿过的痕迹。' },
+          { label: 'B', text: '“瘦”——清癯挺拔，像一位不肯折腰的文人。' },
+          { label: 'C', text: '“皱”——沟壑纵横，写满了岁月的故事。' },
+          { label: 'D', text: '“声”——用手指轻叩，声音清脆如钟磬。' }
+        ] },
+      { text: '如果要用一种颜色来形容你的内在，你选？',
+        options: [
+          { label: 'A', text: '灰白色——看似平淡，实则包容万象，光影流转。' },
+          { label: 'B', text: '雪白色——纯粹洁净，容不下一丝尘埃。' },
+          { label: 'C', text: '青灰色——冷峻而克制，带着山野的孤傲。' },
+          { label: 'D', text: '墨黑色——深沉厚重，大音希声。' }
+        ] },
+      { text: '你更欣赏哪种形态的山石组合？',
+        options: [
+          { label: 'A', text: '一峰突起，连络如画，周围以低矮植物衬托其玲珑。' },
+          { label: 'B', text: '群石错落，如君子列坐，各有姿态又和谐统一。' },
+          { label: 'C', text: '峭壁危崖，险峻挺拔，模拟真山的磅礴气势。' },
+          { label: 'D', text: '层岩叠嶂，纹理如水波流淌，苍古而坚韧。' }
+        ] },
+      { text: '若能在园中拥有一个自己的角落，你希望它是？',
+        options: [
+          { label: 'A', text: '琴室——窗下置一琴，庭中列数石，有客来时抚琴，无人时对石独坐。' },
+          { label: 'B', text: '书斋——窗明几净，笔墨纸砚摆放得一丝不苟。' },
+          { label: 'C', text: '山顶亭——独踞高处，俯览全园，任八面来风。' },
+          { label: 'D', text: '抱厦——宽敞气派，可会客可议事，庄重体面。' }
+        ] },
+      { text: '你希望园中种植最多的植物是？',
+        options: [
+          { label: 'A', text: '梧桐——亭亭如盖，叶大荫浓，秋来一树金黄，雨打桐叶声清越。' },
+          { label: 'B', text: '玉兰——花开满树，洁白无瑕，不与叶争。' },
+          { label: 'C', text: '松柏——四季常青，越冷越精神。' },
+          { label: 'D', text: '银杏——寿命极长，秋日金黄，沉稳而辉煌。' }
+        ] },
+      { text: '园中下雨了，你会？',
+        options: [
+          { label: 'A', text: '站在廊下听雨打芭蕉，看水面泛起涟漪。' },
+          { label: 'B', text: '回到书房，点一炉香，临一通帖，享受雨中的宁静。' },
+          { label: 'C', text: '撑着伞走上假山，看雨水冲刷石面形成的微型瀑布。' },
+          { label: 'D', text: '坐在厅堂的太师椅上，喝茶听雨，岿然不动。' }
+        ] },
+      { text: '你认为一座园林最高的境界是什么？',
+        options: [
+          { label: 'A', text: '“虽由人作，宛自天开”——与自然融为一体。' },
+          { label: 'B', text: '“精而合宜，巧而得体”——每一处都恰到好处。' },
+          { label: 'C', text: '“一峰则太华千寻”——以小见大，风骨毕现。' },
+          { label: 'D', text: '“大巧若拙，大音希声”——返璞归真的厚重。' }
+        ] },
+      { text: '如果用一句诗来总结你的“园境人生”，你选？',
+        options: [
+          { label: 'A', text: '“小舟从此逝，江海寄余生。”' },
+          { label: 'B', text: '“疏影横斜水清浅，暗香浮动月黄昏。”' },
+          { label: 'C', text: '“千磨万击还坚劲，任尔东西南北风。”' },
+          { label: 'D', text: '“老骥伏枥，志在千里。烈士暮年，壮心不已。”' }
+        ] },
+      { text: '游览结束，当你跨出园林大门回到现代都市，你最大的感受是？',
+        options: [
+          { label: 'A', text: '思维变得极其活跃，充满了浪漫的灵感。' },
+          { label: 'B', text: '内心感到无比安定且充满力量，准备好迎接现实挑战。' },
+          { label: 'C', text: '觉得外面的世界太喧嚣，只想立刻退回刚才的清净里。' },
+          { label: 'D', text: '心境变得平和宽广，仿佛经历了百年的岁月洗礼。' }
+        ] }
+    ];
+
+    // ---------- 计分表 (15题 x 4选项 x 6石种) 已按规则加权 (核心题已*2) ----------
+    // 格式: scoreMap[题索引(0-14)][选项字母] = [太,昆,英,泰,龟,灵]
+    const scoreMap = [];
+
+    // 手动录入 (基于完整计分表，已包含加权)
+    function buildScoreMap() {
+      // 题1 (索引0)
+      scoreMap[0] = {
+        'A': [0,0,0,0,0,1],
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,2,0,0,0],   // 英石核心
+        'D': [0,0,0,2,0,0]    // 泰山核心
+      };
+      // 题2
+      scoreMap[1] = {
+        'A': [2,0,0,0,0,0],   // 太湖核心
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,0,2,0]    // 龟纹核心
+      };
+      // 题3
+      scoreMap[2] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,2,0,0,0,0],   // 昆石核心
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,0,1,0]
+      };
+      // 题4
+      scoreMap[3] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,1,0,0]
+      };
+      // 题5
+      scoreMap[4] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,0,0,0,0,1],
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,1,0,0]
+      };
+      // 题6 (注意英石核心2，灵璧1)
+      scoreMap[5] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,2,0,0,1],   // 英C2,灵1
+        'D': [0,0,0,1,0,0]
+      };
+      // 题7
+      scoreMap[6] = {
+        'A': [2,0,0,0,0,0],   // 太
+        'B': [0,2,0,0,0,0],   // 昆
+        'C': [0,0,0,0,2,0],   // 龟
+        'D': [0,0,0,0,0,2]    // 灵
+      };
+      // 题8
+      scoreMap[7] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,0,0,1]
+      };
+      // 题9
+      scoreMap[8] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,0,0,0,0,1],
+        'C': [0,0,0,2,0,0],   // 泰山核心
+        'D': [0,0,0,0,1,0]
+      };
+      // 题10
+      scoreMap[9] = {
+        'A': [0,0,0,0,0,2],   // 灵璧核心
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,1,0,0]
+      };
+      // 题11
+      scoreMap[10] = {
+        'A': [0,0,0,0,0,1],
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,0,1,0]
+      };
+      // 题12
+      scoreMap[11] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,1,0,0,0,0],
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,0,1,0]
+      };
+      // 题13 (昆石1,灵璧核心2)
+      scoreMap[12] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,1,0,0,0,2],   // 昆1,灵2
+        'C': [0,0,1,0,0,0],
+        'D': [0,0,0,0,1,0]
+      };
+      // 题14
+      scoreMap[13] = {
+        'A': [2,0,0,0,0,0],
+        'B': [0,2,0,0,0,0],
+        'C': [0,0,2,0,0,0],
+        'D': [0,0,0,0,2,0]
+      };
+      // 题15
+      scoreMap[14] = {
+        'A': [1,0,0,0,0,0],
+        'B': [0,0,0,2,0,0],   // 泰山核心
+        'C': [0,1,0,0,0,0],
+        'D': [0,0,0,0,1,0]
+      };
+    }
+    buildScoreMap();
+
+    // 核心题定义 (用于平局裁决)
+    const coreQuestions = {
+      taihu: [1,6,13],    // 题索引: 2A,7A,14A (0-based:1,6,13)
+      kun: [2,6,13],      // 3B,7B,14B
+      ying: [0,5,13],     // 1C,6C,14C
+      tai: [0,8,14],      // 1D,9C,15B
+      gui: [1,6,13],      // 2D,7C,14D
+      ling: [6,9,12]      // 7D,10A,13B
+    };
+
+    // 当前状态
+    let currentIndex = 0;               // 0-14
+    let answers = new Array(15).fill(null); // 存储选项字母 'A','B','C','D'
+    let quizCompleted = false;
+
+    // DOM 元素
+    const quizSection = document.getElementById('quizSection');
+    const resultSection = document.getElementById('resultSection');
+    const questionContainer = document.getElementById('questionContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressFill = document.getElementById('progressFill');
+    const resultCard = document.getElementById('resultCard');
+    const restartBtn = document.getElementById('restartBtn');
+
+    // 渲染当前题目
+    function renderQuestion(index) {
+      const q = questions[index];
+      const selected = answers[index];
+      let html = `<div class="question-header"><span class="q-num">${index+1}</span><span class="q-text">${q.text}</span></div>`;
+      html += `<div class="options">`;
+      q.options.forEach((opt, optIdx) => {
+        const letter = opt.label;
+        const isSelected = (selected === letter);
+        html += `<button class="option-btn ${isSelected ? 'selected' : ''}" data-opt="${letter}">${letter}. ${opt.text}</button>`;
+      });
+      html += `</div>`;
+      questionContainer.innerHTML = html;
+
+      // 绑定选项事件
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const opt = btn.dataset.opt;
+          answers[index] = opt;
+          renderQuestion(index);
+          updateNavButtons();
+          updateProgress();
+        });
+      });
+
+      updateNavButtons();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answered = answers.filter(a => a !== null).length;
+      const percent = (answered / 15) * 100;
+      progressFill.style.width = percent + '%';
+      progressLabel.textContent = `${currentIndex+1}/15`;
+    }
+
+    function updateNavButtons() {
+      prevBtn.disabled = (currentIndex === 0);
+      if (currentIndex === 14) {
+        nextBtn.textContent = '✨ 鉴石 · 观心';
+      } else {
+        nextBtn.textContent = '下一题 →';
+      }
+      // 下一题不禁用，但点击会校验是否已选
+    }
+
+    // 计算得分并返回胜出石种索引
+    function computeResult() {
+      const scores = [0,0,0,0,0,0];
+      const coreScores = [0,0,0,0,0,0];
+      
+      for (let i=0; i<15; i++) {
+        const ans = answers[i];
+        if (!ans) continue;
+        const map = scoreMap[i];
+        if (!map || !map[ans]) continue;
+        const add = map[ans];
+        for (let s=0; s<6; s++) {
+          scores[s] += add[s];
+        }
+      }
+
+      // 计算核心题得分
+      for (let s=0; s<6; s++) {
+        let typeKey;
+        if (s===0) typeKey='taihu'; else if(s===1) typeKey='kun'; else if(s===2) typeKey='ying';
+        else if(s===3) typeKey='tai'; else if(s===4) typeKey='gui'; else typeKey='ling';
+        const coreIdxList = coreQuestions[typeKey];
+        coreIdxList.forEach(idx => {
+          const ans = answers[idx];
+          if (ans && scoreMap[idx] && scoreMap[idx][ans]) {
+            coreScores[s] += scoreMap[idx][ans][s];
+          }
+        });
+      }
+
+      // 找最高分
+      let maxScore = -1;
+      let winners = [];
+      for (let s=0; s<6; s++) {
+        if (scores[s] > maxScore) { maxScore = scores[s]; winners = [s]; }
+        else if (scores[s] === maxScore) { winners.push(s); }
+      }
+
+      if (winners.length === 1) return winners[0];
+
+      // 平局裁决1: 核心分
+      let maxCore = -1;
+      let coreWinners = [];
+      winners.forEach(s => {
+        if (coreScores[s] > maxCore) { maxCore = coreScores[s]; coreWinners = [s]; }
+        else if (coreScores[s] === maxCore) coreWinners.push(s);
+      });
+      if (coreWinners.length === 1) return coreWinners[0];
+
+      // 裁决2: 第14题倾向 (索引13)
+      const q14ans = answers[13];
+      if (q14ans) {
+        const stoneBy14 = { 'A':0, 'B':1, 'C':2, 'D':4 }; // 太湖,昆,英,龟纹
+        const prefer = stoneBy14[q14ans];
+        if (prefer !== undefined && coreWinners.includes(prefer)) return prefer;
+      }
+      // 随机
+      return coreWinners[0];
+    }
+
+    function showResult() {
+      const stoneIdx = computeResult();
+      const stone = STONE_TYPES[stoneIdx];
+      // 生成SVG图片 (模拟石韵)
+      const svgImg = generateStoneSVG(stoneIdx);
+      
+      resultCard.innerHTML = `
+        <div class="stone-img">${svgImg}</div>
+        <div class="stone-name">${stone.name}</div>
+        <div class="stone-tagline">${stone.tag}</div>
+        <div class="stone-desc">${stone.desc}</div>
+        <div class="stone-quote">${stone.quote}</div>
+        <p style="margin-top:8px; color:#4f443a;">—— 石不能言最可人 ——</p>
+      `;
+      
+      quizSection.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+    }
+
+    // 生成抽象石画 (附件风格)
+    function generateStoneSVG(idx) {
+      const colors = [
+        ['#9aa89e','#b7bfb0','#c9cfbe'], // 太湖
+        ['#e3e6e0','#d6dfe2','#cbd2d9'], // 昆石
+        ['#6f7e7a','#5a6b64','#4e5e56'], // 英石
+        ['#5e5e58','#4a4d46','#73776a'], // 泰山
+        ['#a5927a','#8f806b','#b6a088'], // 龟纹
+        ['#3a3c3a','#4f524c','#2b2e28']  // 灵璧
+      ];
+      const palette = colors[idx];
+      return `<svg class="stone-svg" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet">
+        <circle cx="60" cy="55" r="40" fill="${palette[0]}" opacity="0.8"/>
+        <path d="M30,45 Q45,20 75,30 Q95,40 85,65 Q80,90 50,85 Q25,80 30,45" fill="${palette[1]}" opacity="0.9"/>
+        <path d="M45,35 Q60,30 70,45 Q75,65 55,75 Q40,70 42,52" fill="${palette[2]}" opacity="0.7"/>
+        <circle cx="48" cy="48" r="6" fill="#2e2a24" opacity="0.3"/>
+        <circle cx="70" cy="58" r="8" fill="#1f1c17" opacity="0.25"/>
+        <path d="M50,70 L60,65 L68,72" stroke="#3f3a32" stroke-width="2" fill="none" opacity="0.5"/>
+      </svg>`;
+    }
+
+    function restartQuiz() {
+      answers = new Array(15).fill(null);
+      currentIndex = 0;
+      quizCompleted = false;
+      resultSection.classList.add('hidden');
+      quizSection.classList.remove('hidden');
+      renderQuestion(0);
+    }
+
+    // 事件绑定
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion(currentIndex);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const currentAns = answers[currentIndex];
+      if (!currentAns) {
+        alert('请先选择一个选项，聆听内心的回响。');
+        return;
+      }
+      if (currentIndex === 14) {
+        // 检查是否所有题已答
+        if (answers.includes(null)) {
+          alert('尚有未答之题，园境需完整心意。');
+          return;
+        }
+        quizCompleted = true;
+        showResult();
+      } else {
+        currentIndex++;
+        renderQuestion(currentIndex);
+      }
+    });
+
+    restartBtn.addEventListener('click', restartQuiz);
+
+    // 初始化
+    renderQuestion(0);
+  })();
+</script>
+</body>
+</html>
